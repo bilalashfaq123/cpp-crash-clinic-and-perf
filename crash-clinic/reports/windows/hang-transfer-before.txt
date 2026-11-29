@@ -1,0 +1,7 @@
+# tool: Release build, 20 s timeout
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-release
+
+> build\win-release\before\ledger_before.exe transfer data\accounts.csv data\transfers.csv --threads 4 --repeat 2000
+
+TIMEOUT: no exit after 20 s, process killed (hung)

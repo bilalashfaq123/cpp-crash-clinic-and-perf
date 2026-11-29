@@ -1,0 +1,18 @@
+﻿lines 1,000,000   malformed 950   routes 13
+
+ROUTE                                  REQUESTS   5XX%   MEAN ms    P50 ms    P95 ms    P99 ms
+GET /api/v1/products/{id}               299,184   0.19    10.523     9.235    13.498    39.112
+GET /api/v1/products                    139,915   0.29    25.882    22.592    34.111    96.181
+GET /static/js/app.js                   119,638   0.00     1.764     1.545     2.362     6.562
+GET /api/v1/users/{id}/orders            90,146   0.67    36.508    31.933    47.164   135.820
+GET /health                              80,406   0.00     0.352     0.309     0.451     1.309
+GET /api/v1/orders/{id}                  80,210   0.40    16.435    14.371    21.000    60.499
+GET /api/v1/search                       59,868   0.91    76.220    66.814   102.211   282.634
+POST /api/v1/orders                      40,013   1.29    55.706    49.194    71.948   205.876
+POST /api/v1/auth/login                  34,958   0.47   139.563   123.129   179.869   516.241
+GET /static/css/site.css                 29,884   0.00     1.409     1.234     1.825     5.281
+PUT /api/v1/users/{id}                   11,920   0.64    30.348    26.724    38.935   111.991
+DELETE /api/v1/cart/{id}/items/{id}       7,922   1.39    12.811    11.238    16.469    47.872
+... 1 more routes
+
+variant=v0 threads=1 elapsed_ms=20726.4 digest=c58832738bfc8712

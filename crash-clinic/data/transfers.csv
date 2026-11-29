@@ -1,0 +1,401 @@
+from,to,amount,memo
+1007,1010,23026.87,consulting fee for project 9042
+1010,1008,10113.56,invoice 2322 settlement
+1002,1005,4162.58,supplier refund ref 1188
+1011,1008,13229.89,monthly rent for unit 7508
+1005,1006,15008.40,supplier refund ref 9414
+1011,1002,14327.18,invoice 9815 settlement
+1005,1012,19236.75,monthly rent for unit 6062
+1001,1006,15298.06,supplier refund ref 7917
+1002,1007,24616.78,equipment lease payment 9166
+1002,1007,21288.22,equipment lease payment 9045
+1007,1009,10898.29,supplier refund ref 8851
+1009,1012,1114.35,equipment lease payment 4678
+1003,1001,21995.29,consulting fee for project 2680
+1012,1010,18060.74,supplier refund ref 3333
+1008,1004,5167.60,consulting fee for project 8484
+1011,1008,22935.47,payroll batch 7587
+1011,1005,23041.01,consulting fee for project 9223
+1012,1008,16908.92,supplier refund ref 4318
+1005,1012,439.10,invoice 3455 settlement
+1011,1010,19269.45,equipment lease payment 9020
+1006,1004,10959.82,consulting fee for project 8955
+1008,1009,20902.28,supplier refund ref 1550
+1005,1006,19245.46,invoice 8183 settlement
+1012,1009,10906.16,supplier refund ref 3999
+1007,1008,2746.73,consulting fee for project 5365
+1008,1006,4104.32,monthly rent for unit 7738
+1003,1008,638.56,invoice 1003 settlement
+1008,1010,22975.66,invoice 4257 settlement
+1004,1002,1923.13,equipment lease payment 5399
+1011,1012,15034.17,monthly rent for unit 1084
+1006,1011,24505.53,equipment lease payment 9060
+1012,1003,22942.66,monthly rent for unit 8749
+1010,1003,21219.54,payroll batch 2383
+1007,1011,6765.98,monthly rent for unit 6013
+1009,1007,16424.86,monthly rent for unit 9520
+1004,1007,642.73,invoice 7379 settlement
+1002,1001,14604.98,consulting fee for project 6790
+1001,1012,21457.21,supplier refund ref 6370
+1011,1005,18930.25,payroll batch 2988
+1008,1012,24025.40,equipment lease payment 3797
+1003,1010,21844.17,monthly rent for unit 8104
+1010,1006,19294.19,equipment lease payment 4822
+1011,1002,23007.68,supplier refund ref 1559
+1004,1011,7321.40,invoice 9925 settlement
+1001,1008,7957.49,supplier refund ref 1335
+1003,1011,22277.15,monthly rent for unit 9468
+1003,1012,7851.62,supplier refund ref 5469
+1007,1009,17418.05,invoice 7278 settlement
+1005,1003,14481.17,monthly rent for unit 5316
+1008,1012,17487.29,payroll batch 8662
+1003,1006,21832.49,supplier refund ref 8284
+1002,1009,22057.46,payroll batch 2549
+1004,1012,255.76,invoice 8440 settlement
+1011,1006,17162.86,equipment lease payment 3989
+1001,1006,6624.95,payroll batch 9820
+1004,1002,11813.85,equipment lease payment 4513
+1010,1005,23656.85,payroll batch 3172
+1002,1005,4094.59,supplier refund ref 3806
+1002,1011,2584.45,payroll batch 4039
+1011,1012,4509.38,equipment lease payment 6137
+1005,1010,2730.79,payroll batch 6154
+1003,1005,10792.62,invoice 1227 settlement
+1007,1005,17436.57,invoice 1938 settlement
+1002,1004,1013.75,payroll batch 3015
+1002,1011,23587.52,equipment lease payment 6739
+1006,1008,1644.29,supplier refund ref 6178
+1010,1004,24966.57,supplier refund ref 7981
+1011,1002,15742.85,equipment lease payment 5121
+1007,1005,14995.05,invoice 8155 settlement
+1001,1005,13914.19,payroll batch 3004
+1005,1007,13424.90,equipment lease payment 1332
+1009,1006,8331.58,equipment lease payment 1919
+1012,1002,6849.97,equipment lease payment 3010
+1002,1001,5321.48,equipment lease payment 6800
+1010,1011,12726.91,invoice 7959 settlement
+1010,1003,14980.52,supplier refund ref 7293
+1007,1004,17707.40,consulting fee for project 4597
+1003,1012,22822.01,invoice 9869 settlement
+1011,1009,16695.44,payroll batch 3419
+1004,1001,746.07,payroll batch 9866
+1008,1007,11115.24,payroll batch 3271
+1011,1010,3801.67,monthly rent for unit 1622
+1011,1009,11174.25,payroll batch 9527
+1012,1006,2409.53,consulting fee for project 1186
+1011,1004,19786.09,invoice 4634 settlement
+1011,1009,6376.97,consulting fee for project 7538
+1012,1006,9802.29,equipment lease payment 5518
+1006,1004,15767.16,payroll batch 8524
+1011,1008,23068.15,supplier refund ref 6114
+1004,1003,17269.22,monthly rent for unit 8943
+1001,1006,21995.75,consulting fee for project 7690
+1001,1011,7288.22,invoice 5899 settlement
+1006,1009,11165.52,monthly rent for unit 2650
+1001,1009,9156.78,consulting fee for project 6025
+1010,1001,16545.19,supplier refund ref 9830
+1009,1011,6678.84,equipment lease payment 2719
+1002,1003,16374.72,payroll batch 9970
+1005,1012,1794.35,consulting fee for project 4109
+1003,1005,12435.43,equipment lease payment 5678
+1006,1003,16349.56,monthly rent for unit 1154
+1010,1011,20183.16,supplier refund ref 6827
+1009,1003,21700.59,invoice 3942 settlement
+1006,1009,6121.07,monthly rent for unit 1465
+1002,1009,133.57,payroll batch 2042
+1006,1005,9117.72,equipment lease payment 3526
+1010,1012,10458.37,monthly rent for unit 2741
+1006,1008,4554.41,consulting fee for project 2198
+1007,1005,12695.62,consulting fee for project 2925
+1006,1008,20969.06,invoice 9502 settlement
+1004,1006,19173.25,equipment lease payment 6654
+1002,1012,3735.40,supplier refund ref 6112
+1005,1011,9531.13,monthly rent for unit 6324
+1007,1009,23604.20,payroll batch 6287
+1012,1011,20736.06,supplier refund ref 6139
+1003,1004,19469.92,monthly rent for unit 6710
+1006,1007,24790.65,supplier refund ref 4487
+1003,1008,23813.66,consulting fee for project 3090
+1007,1005,13848.14,invoice 6243 settlement
+1005,1008,11107.14,monthly rent for unit 9931
+1011,1005,9876.95,payroll batch 3350
+1009,1002,11286.96,payroll batch 8504
+1011,1007,16804.16,invoice 6393 settlement
+1011,1007,14177.97,invoice 9104 settlement
+1011,1012,22968.14,equipment lease payment 4439
+1007,1006,13909.88,invoice 7549 settlement
+1012,1003,491.04,payroll batch 5131
+1003,1006,24332.98,consulting fee for project 7793
+1008,1012,14258.05,invoice 1614 settlement
+1004,1011,5118.40,consulting fee for project 5401
+1006,1001,8825.49,supplier refund ref 9436
+1005,1010,15545.19,invoice 4074 settlement
+1009,1001,4059.44,monthly rent for unit 6406
+1004,1008,8705.82,equipment lease payment 3798
+1012,1005,3585.05,equipment lease payment 7832
+1012,1009,24756.99,equipment lease payment 3183
+1002,1001,11411.30,supplier refund ref 1728
+1003,1009,21584.65,monthly rent for unit 8713
+1011,1012,14363.73,payroll batch 6692
+1006,1010,20169.75,payroll batch 9000
+1006,1005,1589.95,consulting fee for project 9028
+1003,1001,20211.13,payroll batch 5159
+1008,1004,15465.81,payroll batch 9393
+1012,1007,12803.51,monthly rent for unit 1887
+1007,1002,21397.37,consulting fee for project 9720
+1005,1008,3855.00,equipment lease payment 9559
+1010,1006,20569.98,payroll batch 6564
+1006,1003,3324.40,equipment lease payment 3856
+1005,1009,21883.12,supplier refund ref 2742
+1010,1004,1261.13,supplier refund ref 4946
+1004,1007,21358.50,equipment lease payment 3072
+1009,1004,11403.26,consulting fee for project 9004
+1003,1009,13713.38,payroll batch 7422
+1009,1010,22661.23,monthly rent for unit 3490
+1010,1009,6471.80,consulting fee for project 3358
+1003,1011,24080.94,invoice 1565 settlement
+1005,1012,7557.23,monthly rent for unit 5383
+1009,1006,5418.26,supplier refund ref 3757
+1003,1001,7836.06,consulting fee for project 3521
+1007,1011,20591.28,equipment lease payment 1475
+1005,1004,21632.94,payroll batch 9892
+1002,1008,17112.25,monthly rent for unit 6316
+1003,1009,1739.17,supplier refund ref 1123
+1001,1002,14856.98,equipment lease payment 5214
+1006,1001,6920.70,equipment lease payment 4134
+1002,1007,18216.87,monthly rent for unit 3796
+1004,1012,20793.25,monthly rent for unit 7100
+1003,1009,17748.83,consulting fee for project 7933
+1008,1006,8823.69,payroll batch 8216
+1009,1010,20258.43,invoice 4457 settlement
+1012,1004,4909.22,invoice 6798 settlement
+1012,1011,6679.79,invoice 3820 settlement
+1004,1011,18235.95,monthly rent for unit 8010
+1001,1009,6126.78,consulting fee for project 5402
+1005,1006,16755.98,invoice 8808 settlement
+1009,1008,11504.05,payroll batch 8998
+1003,1002,6089.47,equipment lease payment 4646
+1006,1008,15879.39,equipment lease payment 1790
+1012,1011,23546.23,payroll batch 5175
+1011,1002,19385.24,supplier refund ref 6667
+1009,1012,22292.86,invoice 5523 settlement
+1005,1001,3428.19,equipment lease payment 1686
+1002,1009,19026.63,equipment lease payment 2782
+1007,1011,24166.26,supplier refund ref 8841
+1009,1001,6471.61,payroll batch 3200
+1001,1002,16484.86,invoice 3755 settlement
+1009,1005,814.85,invoice 2165 settlement
+1010,1009,5069.52,consulting fee for project 6487
+1012,1003,12927.88,supplier refund ref 4965
+1006,1008,10222.48,supplier refund ref 4906
+1009,1006,17618.56,invoice 9011 settlement
+1004,1010,7779.52,supplier refund ref 4090
+1002,1010,20027.92,equipment lease payment 7252
+1008,1009,735.74,supplier refund ref 4580
+1007,1001,22260.40,supplier refund ref 3298
+1005,1004,21916.98,payroll batch 5379
+1007,1010,1153.00,payroll batch 9519
+1003,1009,5174.04,equipment lease payment 7037
+1004,1010,3236.86,equipment lease payment 3786
+1008,1007,4708.15,invoice 7814 settlement
+1007,1001,10297.34,monthly rent for unit 1837
+1005,1003,22058.41,payroll batch 7131
+1002,1005,7080.94,invoice 4580 settlement
+1012,1011,23636.31,invoice 8330 settlement
+1009,1011,1542.06,payroll batch 8650
+1009,1011,1503.87,monthly rent for unit 8888
+1001,1005,3870.57,monthly rent for unit 2073
+1005,1004,356.30,payroll batch 1714
+1008,1005,3041.01,consulting fee for project 9954
+1003,1009,21721.68,equipment lease payment 9850
+1004,1008,2282.33,equipment lease payment 6767
+1004,1009,16532.77,supplier refund ref 2432
+1004,1001,684.62,supplier refund ref 7321
+1009,1002,18552.45,consulting fee for project 3924
+1003,1004,6953.36,equipment lease payment 4266
+1009,1006,16820.08,payroll batch 3767
+1008,1002,844.48,payroll batch 2217
+1012,1003,23827.14,equipment lease payment 4984
+1008,1003,13572.17,monthly rent for unit 9109
+1009,1002,5866.95,invoice 7218 settlement
+1002,1008,17608.58,consulting fee for project 6547
+1009,1006,3540.55,consulting fee for project 1344
+1011,1005,10032.17,invoice 7180 settlement
+1004,1005,24991.86,consulting fee for project 3943
+1005,1009,489.79,invoice 6612 settlement
+1012,1003,19267.60,equipment lease payment 2590
+1004,1011,19824.58,monthly rent for unit 9234
+1011,1008,4795.19,invoice 3083 settlement
+1001,1010,22173.16,payroll batch 3418
+1007,1005,901.00,supplier refund ref 5841
+1003,1007,260.08,supplier refund ref 2990
+1002,1004,13671.45,supplier refund ref 2118
+1007,1005,18453.71,supplier refund ref 5872
+1005,1008,17265.16,supplier refund ref 5856
+1006,1003,4313.96,equipment lease payment 9977
+1001,1004,8997.54,consulting fee for project 5824
+1012,1007,9480.83,consulting fee for project 6331
+1003,1002,9690.48,supplier refund ref 3104
+1010,1006,22552.38,supplier refund ref 4402
+1010,1009,12753.69,equipment lease payment 9818
+1007,1005,14630.84,supplier refund ref 4974
+1003,1009,12717.83,invoice 4201 settlement
+1005,1003,18106.87,consulting fee for project 3048
+1008,1007,20891.32,consulting fee for project 1969
+1010,1005,1566.73,equipment lease payment 9418
+1006,1009,12546.78,supplier refund ref 4699
+1012,1011,22484.18,equipment lease payment 5678
+1011,1010,21274.26,payroll batch 6746
+1007,1009,9300.62,invoice 7902 settlement
+1009,1007,16299.17,equipment lease payment 6967
+1004,1009,24570.02,supplier refund ref 6836
+1012,1001,4537.50,monthly rent for unit 4527
+1003,1008,16558.67,supplier refund ref 3577
+1007,1009,7998.64,payroll batch 1509
+1009,1002,4307.15,invoice 4561 settlement
+1007,1002,19233.26,equipment lease payment 6685
+1011,1009,4179.92,supplier refund ref 4850
+1006,1005,194.25,invoice 2086 settlement
+1006,1011,6370.00,supplier refund ref 7780
+1002,1011,4474.12,monthly rent for unit 8957
+1006,1010,7646.66,invoice 2418 settlement
+1006,1004,6316.21,supplier refund ref 8639
+1002,1009,17816.40,monthly rent for unit 2493
+1001,1011,19501.96,supplier refund ref 2027
+1008,1012,2622.86,supplier refund ref 8791
+1006,1002,2023.43,supplier refund ref 3972
+1007,1011,2930.96,payroll batch 9929
+1009,1004,17859.47,invoice 6735 settlement
+1003,1001,5991.03,equipment lease payment 6038
+1005,1007,4342.21,consulting fee for project 4709
+1006,1002,17267.25,consulting fee for project 2356
+1010,1012,11131.85,payroll batch 7994
+1010,1012,13084.85,monthly rent for unit 9581
+1003,1009,17626.66,payroll batch 1557
+1009,1010,10608.90,equipment lease payment 8538
+1005,1007,10980.39,monthly rent for unit 8237
+1003,1006,21743.34,payroll batch 5349
+1005,1002,10401.27,invoice 4245 settlement
+1010,1012,14211.45,consulting fee for project 6213
+1012,1011,5199.88,consulting fee for project 6512
+1007,1011,17846.66,equipment lease payment 8565
+1010,1007,4517.12,payroll batch 8054
+1011,1008,24559.45,payroll batch 7183
+1006,1001,14991.02,supplier refund ref 6746
+1005,1008,470.28,payroll batch 7772
+1008,1001,1020.55,consulting fee for project 5816
+1009,1012,2342.95,invoice 6420 settlement
+1007,1005,16153.26,payroll batch 5216
+1001,1004,9205.46,invoice 2276 settlement
+1004,1003,2135.70,consulting fee for project 7014
+1010,1009,19181.57,invoice 9790 settlement
+1009,1011,2330.04,payroll batch 3079
+1002,1007,9670.97,invoice 2094 settlement
+1002,1012,24766.56,consulting fee for project 7359
+1001,1003,18538.84,equipment lease payment 1392
+1005,1007,15611.14,equipment lease payment 8228
+1004,1001,17441.82,payroll batch 3450
+1005,1011,22538.98,monthly rent for unit 7507
+1012,1001,2923.55,supplier refund ref 7759
+1008,1012,6212.67,invoice 5709 settlement
+1002,1003,18075.09,monthly rent for unit 5419
+1012,1008,22022.42,equipment lease payment 3469
+1004,1006,6728.52,consulting fee for project 5835
+1001,1002,8158.54,supplier refund ref 7326
+1002,1006,16446.09,invoice 1164 settlement
+1006,1010,3938.68,payroll batch 4585
+1004,1006,10792.81,invoice 5974 settlement
+1009,1012,4714.99,equipment lease payment 2198
+1012,1004,19510.86,equipment lease payment 6697
+1003,1012,6327.56,monthly rent for unit 5129
+1011,1002,16422.27,payroll batch 8715
+1006,1004,7921.23,monthly rent for unit 6892
+1008,1002,5724.83,equipment lease payment 5701
+1009,1001,23345.17,payroll batch 4708
+1012,1005,19920.34,consulting fee for project 1557
+1005,1003,11301.03,supplier refund ref 7432
+1012,1002,8766.93,payroll batch 3024
+1005,1011,17430.20,invoice 8844 settlement
+1006,1005,12575.94,monthly rent for unit 1775
+1002,1005,18295.68,invoice 4301 settlement
+1011,1004,22708.65,invoice 1492 settlement
+1006,1004,1212.99,consulting fee for project 6216
+1002,1005,20975.91,equipment lease payment 7748
+1011,1006,22724.90,consulting fee for project 4586
+1001,1006,24201.14,consulting fee for project 9065
+1011,1008,18041.51,invoice 6607 settlement
+1006,1004,22767.60,payroll batch 9598
+1006,1007,22585.99,invoice 1340 settlement
+1007,1008,2244.07,consulting fee for project 1647
+1008,1003,19892.45,supplier refund ref 2970
+1012,1011,14978.88,invoice 5328 settlement
+1002,1004,17778.20,monthly rent for unit 4401
+1005,1004,19350.52,consulting fee for project 1146
+1002,1001,22175.84,supplier refund ref 6752
+1003,1007,5597.68,monthly rent for unit 5940
+1003,1005,18118.98,payroll batch 7924
+1007,1009,18191.19,monthly rent for unit 2465
+1007,1012,15485.57,monthly rent for unit 9906
+1012,1010,24077.16,consulting fee for project 9023
+1005,1006,10065.03,consulting fee for project 6418
+1009,1002,8209.43,consulting fee for project 5390
+1003,1002,19342.91,monthly rent for unit 4614
+1012,1004,13000.90,equipment lease payment 7656
+1008,1012,1850.03,payroll batch 5754
+1012,1002,1990.39,payroll batch 8608
+1006,1002,16306.55,equipment lease payment 9373
+1007,1006,17620.91,invoice 2960 settlement
+1012,1011,11800.21,invoice 1903 settlement
+1009,1003,10415.97,payroll batch 6203
+1004,1005,11382.80,invoice 5641 settlement
+1003,1010,11533.61,supplier refund ref 5561
+1008,1009,3169.16,equipment lease payment 3111
+1005,1012,16728.36,invoice 3938 settlement
+1007,1002,15579.51,supplier refund ref 1124
+1012,1009,68.91,invoice 1896 settlement
+1001,1012,13198.57,consulting fee for project 3147
+1001,1012,20582.90,invoice 1289 settlement
+1010,1002,18659.58,invoice 4256 settlement
+1010,1003,20717.47,monthly rent for unit 4585
+1001,1006,19049.23,invoice 4267 settlement
+1001,1005,22080.85,equipment lease payment 8822
+1008,1009,4092.37,supplier refund ref 7550
+1002,1012,12869.01,supplier refund ref 4904
+1006,1002,3413.20,invoice 4043 settlement
+1001,1004,21512.70,monthly rent for unit 1637
+1001,1005,285.29,consulting fee for project 4377
+1001,1012,13025.07,monthly rent for unit 7390
+1004,1008,3675.91,supplier refund ref 9069
+1002,1006,14792.01,monthly rent for unit 5011
+1001,1002,5850.68,supplier refund ref 8215
+1001,1009,3974.52,monthly rent for unit 8360
+1008,1001,14276.41,supplier refund ref 3838
+1010,1012,7161.56,monthly rent for unit 9328
+1002,1004,8297.85,supplier refund ref 2006
+1003,1008,4275.98,equipment lease payment 7873
+1002,1006,23456.29,invoice 3217 settlement
+1010,1012,4504.33,payroll batch 9011
+1001,1011,16936.71,supplier refund ref 6583
+1006,1005,22904.42,payroll batch 1926
+1007,1012,9689.01,payroll batch 2579
+1007,1008,17452.35,equipment lease payment 3401
+1006,1010,19504.73,monthly rent for unit 5174
+1009,1002,5843.82,payroll batch 2944
+1008,1011,6804.54,supplier refund ref 5351
+1004,1007,16641.28,monthly rent for unit 9469
+1003,1010,1092.51,consulting fee for project 3848
+1001,1009,5675.60,consulting fee for project 6081
+1003,1011,6541.05,invoice 5818 settlement
+1003,1007,6892.49,equipment lease payment 4664
+1008,1001,24960.64,consulting fee for project 6977
+1001,1007,2575.73,consulting fee for project 2967
+1009,1012,24710.61,consulting fee for project 8368
+1001,1005,5172.97,payroll batch 2973
+1008,1009,2338.12,invoice 4822 settlement
+1004,1011,6056.49,payroll batch 3916
+1007,1010,15337.21,consulting fee for project 8161
+1012,1004,19788.82,equipment lease payment 3297
+1008,1007,1427.70,consulting fee for project 9378
+1003,1002,24718.45,supplier refund ref 2789
+1003,1002,8035.47,equipment lease payment 6660
+1007,1001,19177.28,invoice 1325 settlement

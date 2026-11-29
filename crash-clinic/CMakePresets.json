@@ -1,0 +1,74 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "win-base",
+      "hidden": true,
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "win-asan",
+      "displayName": "Windows, MSVC, AddressSanitizer",
+      "inherits": "win-base",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl", "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CLINIC_SANITIZER": "address" }
+    },
+    {
+      "name": "win-clang-asan-ubsan",
+      "displayName": "Windows, clang-cl, AddressSanitizer + UndefinedBehaviorSanitizer",
+      "inherits": "win-base",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang-cl", "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CLINIC_SANITIZER": "address,undefined" }
+    },
+    {
+      "name": "win-crt-leaks",
+      "displayName": "Windows, MSVC Debug, CRT debug-heap leak report",
+      "inherits": "win-base",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl", "CMAKE_BUILD_TYPE": "Debug", "CLINIC_CRT_LEAK_CHECK": "ON" }
+    },
+    {
+      "name": "win-release",
+      "displayName": "Windows, MSVC Release, no instrumentation",
+      "inherits": "win-base",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl", "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "linux-memcheck",
+      "displayName": "Linux, GCC Debug (for Valgrind)",
+      "inherits": "linux-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-tsan",
+      "displayName": "Linux, GCC, ThreadSanitizer",
+      "inherits": "linux-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CLINIC_SANITIZER": "thread" }
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "displayName": "Linux, GCC, AddressSanitizer + LeakSanitizer + UBSan",
+      "inherits": "linux-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CLINIC_SANITIZER": "address,undefined" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win-asan", "configurePreset": "win-asan" },
+    { "name": "win-clang-asan-ubsan", "configurePreset": "win-clang-asan-ubsan" },
+    { "name": "win-crt-leaks", "configurePreset": "win-crt-leaks" },
+    { "name": "win-release", "configurePreset": "win-release" },
+    { "name": "linux-memcheck", "configurePreset": "linux-memcheck" },
+    { "name": "linux-tsan", "configurePreset": "linux-tsan" },
+    { "name": "linux-asan-ubsan", "configurePreset": "linux-asan-ubsan" }
+  ]
+}

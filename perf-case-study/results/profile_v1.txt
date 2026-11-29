@@ -1,0 +1,58 @@
+﻿lines 1,000,000   malformed 950   routes 13
+
+ROUTE                                  REQUESTS   5XX%   MEAN ms    P50 ms    P95 ms    P99 ms
+GET /api/v1/products/{id}               299,184   0.19    10.523     9.235    13.498    39.112
+GET /api/v1/products                    139,915   0.29    25.882    22.592    34.111    96.181
+GET /static/js/app.js                   119,638   0.00     1.764     1.545     2.362     6.562
+GET /api/v1/users/{id}/orders            90,146   0.67    36.508    31.933    47.164   135.820
+GET /health                              80,406   0.00     0.352     0.309     0.451     1.309
+GET /api/v1/orders/{id}                  80,210   0.40    16.435    14.371    21.000    60.499
+GET /api/v1/search                       59,868   0.91    76.220    66.814   102.211   282.634
+POST /api/v1/orders                      40,013   1.29    55.706    49.194    71.948   205.876
+POST /api/v1/auth/login                  34,958   0.47   139.563   123.129   179.869   516.241
+GET /static/css/site.css                 29,884   0.00     1.409     1.234     1.825     5.281
+PUT /api/v1/users/{id}                   11,920   0.64    30.348    26.724    38.935   111.991
+DELETE /api/v1/cart/{id}/items/{id}       7,922   1.39    12.811    11.238    16.469    47.872
+... 1 more routes
+
+=== sampling profile: 698 samples of the main thread, one every 4.1 ms ===
+
+Inclusive (time in the function and everything it calls)
+ samples   share  function
+     698  100.0%  main
+     697   99.9%  logstat::analyze_v1_manual_parse
+     496   71.1%  std::getline<...>
+     303   43.4%  MSVCP140!std::basic_streambuf<char,std::char_traits<char> >::snextc
+     103   14.8%  std::basic_filebuf<...>::underflow
+     102   14.6%  std::basic_filebuf<...>::uflow
+     101   14.5%  ucrtbase!fgetc
+     100   14.3%  ucrtbase!fread_nolock_s
+     100   14.3%  ucrtbase!read
+      86   12.3%  std::basic_string<...>::push_back
+      73   10.5%  logstat::parse_line
+      68    9.7%  ReadFile
+      68    9.7%  read
+      68    9.7%  ntdll!NtReadFile
+      36    5.2%  logstat::summarize_by_sorting
+
+Self (time in the function's own code)
+ samples   share  function
+     201   28.8%  MSVCP140!std::basic_streambuf<char,std::char_traits<char> >::snextc
+      86   12.3%  std::basic_string<...>::push_back
+      70   10.0%  std::getline<...>
+      68    9.7%  ntdll!NtReadFile
+      41    5.9%  logstat::parse_line
+      31    4.4%  ucrtbase!isatty
+      30    4.3%  std::_Sort_unchecked<...>
+      28    4.0%  logstat::analyze_v1_manual_parse
+      22    3.2%  MSVCP140!std::basic_ios<wchar_t,std::char_traits<wchar_t> >::rdbuf
+      17    2.4%  VCRUNTIME140!memmove
+      13    1.9%  logstat::detail::Cursor::token
+      13    1.9%  VCRUNTIME140!memcmp
+      11    1.6%  `anonymous namespace'::__std_find_trivial_impl<...>
+      10    1.4%  logstat::detail::to_int<...>
+       9    1.3%  std::from_chars
+
+Names shown as module!name come from DLL exports (no PDB) and are approximate.
+
+variant=v1 threads=1 elapsed_ms=2887.0 digest=c58832738bfc8712

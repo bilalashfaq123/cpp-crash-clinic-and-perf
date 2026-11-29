@@ -1,0 +1,7 @@
+# tool: MSVC /fsanitize=address
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-asan
+
+> build\win-asan\before\ledger_before.exe transfer data\accounts.csv data\transfers.csv --threads 4
+
+TIMEOUT: no exit after 30 s, process killed (hung)

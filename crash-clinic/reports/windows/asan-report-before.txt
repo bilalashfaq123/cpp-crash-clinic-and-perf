@@ -1,0 +1,82 @@
+# tool: MSVC /fsanitize=address
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-asan
+
+> build\win-asan\before\ledger_before.exe report data\accounts.csv
+=================================================================
+==11444==ERROR: AddressSanitizer: heap-use-after-free on address 0x1287c30a01f8 at pc 0x7ff6a66c6df8 bp 0x00fd878ff450 sp 0x00fd878ff450
+READ of size 8 at 0x1287c30a01f8 thread T0
+    #0 0x7ff6a66c6df7 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:32
+    #1 0x7ff6a66b2f63 in main before\src\main.cpp:47
+    #2 0x7ff6a66fb45f in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #3 0x7ff6a66fb45f in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #4 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #5 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+
+0x1287c30a01f8 is located 376 bytes inside of 576-byte region [0x1287c30a0080,0x1287c30a02c0)
+freed by thread T0 here:
+    #0 0x7ff6a66fa713 in operator delete(void *, unsigned __int64) D:\a\_work\1\s\src\vctools\asan\llvm\compiler-rt\lib\asan\asan_win_delete_scalar_size_thunk.cpp:41
+    #1 0x7ff6a66b16b2 in std::_Deallocate<16>(void *, unsigned __int64) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:289
+    #2 0x7ff6a66bc5b9 in std::allocator<ledger::Account>::deallocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:985
+    #3 0x7ff6a66bc5b9 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Change_array(struct ledger::Account *const, unsigned __int64, unsigned __int64) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:2072
+    #4 0x7ff6a66b5a2a in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Emplace_reallocate<struct ledger::Account>(struct ledger::Account *const, struct ledger::Account &&) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:916
+    #5 0x7ff6a66c6c20 in std::vector<ledger::Account,std::allocator<ledger::Account> >::_Emplace_one_at_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:848
+    #6 0x7ff6a66c6c20 in std::vector<ledger::Account,std::allocator<ledger::Account> >::push_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:938
+    #7 0x7ff6a66c6c20 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:23
+    #8 0x7ff6a66b2f63 in main before\src\main.cpp:47
+    #9 0x7ff6a66fb45f in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #10 0x7ff6a66fb45f in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #11 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #12 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+
+previously allocated by thread T0 here:
+    #0 0x7ff6a66fa685 in operator new(unsigned __int64) D:\a\_work\1\s\src\vctools\asan\llvm\compiler-rt\lib\asan\asan_win_new_scalar_thunk.cpp:40
+    #1 0x7ff6a66b4281 in std::_Default_allocate_traits::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:136
+    #2 0x7ff6a66b4281 in std::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:256
+    #3 0x7ff6a66b4281 in std::allocator<ledger::Account>::allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:990
+    #4 0x7ff6a66b4281 in std::_Allocate_at_least_helper<class std::allocator<struct ledger::Account>>(class std::allocator<struct ledger::Account> &, unsigned __int64 &) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:2303
+    #5 0x7ff6a66b65a2 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Reallocate<0>(unsigned __int64 &) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1653
+    #6 0x7ff6a66c04ea in std::vector<ledger::Account,std::allocator<ledger::Account> >::reserve C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1730
+    #7 0x7ff6a66c04ea in ledger::load_accounts(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\ledger.cpp:71
+    #8 0x7ff6a66c6829 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:11
+    #9 0x7ff6a66b2f63 in main before\src\main.cpp:47
+    #10 0x7ff6a66fb45f in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #11 0x7ff6a66fb45f in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #12 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #13 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+
+SUMMARY: AddressSanitizer: heap-use-after-free before\src\report.cpp:32 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)
+Shadow bytes around the buggy address:
+  0x1287c309ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x1287c309ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x1287c30a0000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x1287c30a0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x1287c30a0100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x1287c30a0180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd[fd]
+  0x1287c30a0200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x1287c30a0280: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x1287c30a0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x1287c30a0380: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x1287c30a0400: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==11444==ABORTING
+
+exit code: 1

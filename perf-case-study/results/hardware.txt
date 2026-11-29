@@ -1,0 +1,7 @@
+﻿cpu: Intel(R) Xeon(R) CPU E3-1240 V2 @ 3.40GHz (4 cores / 8 threads)
+ram: 8 GB
+os: Microsoft Windows 10 Pro 10.0.19045
+compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64, Release (/O2), x64
+input: access_1000000.log, 1000000 lines, 95.2 MB
+method: 5 timed runs per version after 1 warm-up run (file in OS cache); time = wall clock of the whole analysis incl. reading the file
+date: 2026-11-23 05:02

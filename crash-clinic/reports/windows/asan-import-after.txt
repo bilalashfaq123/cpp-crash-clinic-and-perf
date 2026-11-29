@@ -1,0 +1,21 @@
+# tool: MSVC /fsanitize=address
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-asan
+
+> build\win-asan\after\ledger_after.exe import data\accounts.csv
+# LEGACY EXPORT v2  records=12  checksum=deb3d760
+001001|Harbor Street Bakery Ltd    |       32776001
+001002|Juniper Logistics GmbH      |       86560967
+001003|Ana Lucia Ferreira          |      135693045
+001004|Northgate Dental Clinic     |      138191363
+001005|Tomasz Wieczorek            |      174530937
+001006|Blue Kettle Coffee Co       |      231654649
+001007|Riverside Climbing Gym      |       28351368
+001008|Mei Lin Okafor              |      238129100
+001009|Oakfield Print Studio       |       60737490
+001010|Copperline Electrical       |      162137937
+001011|Samir Haddad                |      167628368
+001012|Lakeshore Veterinary Group  |      150200174
+# exported 12 records
+
+exit code: 0

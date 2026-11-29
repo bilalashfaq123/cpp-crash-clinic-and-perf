@@ -1,0 +1,14 @@
+# tool: Release build, 20 s timeout
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-release
+
+> build\win-release\after\ledger_after.exe transfer data\accounts.csv data\transfers.csv --threads 4 --repeat 2000
+Transfer run: 400 transfers x 2000 round(s) on 4 worker threads
+  applied    598475
+  rejected   201525 (insufficient funds)
+  processed  800000 of 800000  [OK]
+  volume     $6,729,289,591.84
+  money      $16,065,913.99 before, $16,065,913.99 after  [OK]
+  elapsed    99.6 ms
+
+exit code: 0

@@ -1,0 +1,14 @@
+# tool: MSVC /fsanitize=address
+# compiler: Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64
+# preset: win-asan
+
+> build\win-asan\after\ledger_after.exe transfer data\accounts.csv data\transfers.csv --threads 4
+Transfer run: 400 transfers x 1 round(s) on 4 worker threads
+  applied    400
+  rejected   0 (insufficient funds)
+  processed  400 of 400  [OK]
+  volume     $5,096,311.34
+  money      $16,065,913.99 before, $16,065,913.99 after  [OK]
+  elapsed    1.9 ms
+
+exit code: 0
