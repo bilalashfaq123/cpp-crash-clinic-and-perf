@@ -7,9 +7,14 @@
 set -eu
 cd "$(dirname "$0")/.."
 LINES=${1:-200000}
-BUILD="${LOGSTAT_LINUX_BUILD:-$HOME/logstat-build}"
-mkdir -p results data
-cmake -S . -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Release >/dev/null
+# Sources are copied to a neutral path first, so the profile shows
+# /tmp/logstat/src/... and never the checkout path or a user name.
+STAGE="${LOGSTAT_STAGE:-/tmp/logstat}"
+BUILD="$STAGE/build"
+mkdir -p results "$STAGE"
+rm -rf "$STAGE/src"
+cp -r src CMakeLists.txt "$STAGE/"
+cmake -S "$STAGE" -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build "$BUILD"
 LOG="$BUILD/access_$LINES.log"   # keep the big file off /mnt/c
 [ -f "$LOG" ] || "$BUILD/gen_logs" "$LOG" "$LINES" 42

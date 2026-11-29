@@ -1,13 +1,13 @@
 ﻿# Windows check results
 
-Generated 2026-11-28 18:48 with Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64.
+Generated 2026-11-29 11:45 with Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64.
 
 | Log | Tool | Exit code | Finding |
 |---|---|---|---|
 | [asan-import-before.txt](asan-import-before.txt) | MSVC /fsanitize=address | 1 | ASan heap-buffer-overflow |
 | [asan-report-before.txt](asan-report-before.txt) | MSVC /fsanitize=address | 1 | ASan heap-use-after-free |
 | [asan-history-before.txt](asan-history-before.txt) | MSVC /fsanitize=address | 0 | clean |
-| [asan-transfer-before.txt](asan-transfer-before.txt) | MSVC /fsanitize=address | timeout | hang (deadlock) |
+| [asan-transfer-before.txt](asan-transfer-before.txt) | MSVC /fsanitize=address | 0 | clean |
 | [clang-ubsan-import-before.txt](clang-ubsan-import-before.txt) | clang-cl -fsanitize=address,undefined | 1 | ASan heap-buffer-overflow, UBSan signed integer overflow |
 | [clang-ubsan-report-before.txt](clang-ubsan-report-before.txt) | clang-cl -fsanitize=address,undefined | 1 | ASan heap-use-after-free |
 | [crt-leaks-history-before.txt](crt-leaks-history-before.txt) | MSVC Debug CRT leak report | 0 | CRT memory leaks |

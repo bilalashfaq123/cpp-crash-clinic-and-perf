@@ -4,60 +4,60 @@
 
 > build\win-clang-asan-ubsan\before\ledger_before.exe report data\accounts.csv
 =================================================================
-==7716==ERROR: AddressSanitizer: heap-use-after-free on address 0x1250f6ea01f8 at pc 0x7ff7a68cb165 bp 0x00ffa36ff120 sp 0x00ffa36ff168
-READ of size 8 at 0x1250f6ea01f8 thread T0
-    #0 0x7ff7a68cb164 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:32
-    #1 0x7ff7a68b1459 in main before\src\main.cpp:47
-    #2 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #3 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #4 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #5 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+==9388==ERROR: AddressSanitizer: heap-use-after-free on address 0x11d5aada01f8 at pc 0x7ff754aeb165 bp 0x006df1dbf700 sp 0x006df1dbf748
+READ of size 8 at 0x11d5aada01f8 thread T0
+    #0 0x7ff754aeb164 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:32
+    #1 0x7ff754ad1459 in main before\src\main.cpp:47
+    #2 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #3 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #4 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #5 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
-0x1250f6ea01f8 is located 376 bytes inside of 576-byte region [0x1250f6ea0080,0x1250f6ea02c0)
+0x11d5aada01f8 is located 376 bytes inside of 576-byte region [0x11d5aada0080,0x11d5aada02c0)
 freed by thread T0 here:
-    #0 0x7ffb091ae596  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005e596)
-    #1 0x7ff7a68c59c8 in std::_Deallocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:289
-    #2 0x7ff7a68c59c8 in std::allocator<ledger::Account>::deallocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:985
-    #3 0x7ff7a68c59c8 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Change_array(struct ledger::Account *const, unsigned __int64, unsigned __int64) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:2072
-    #4 0x7ff7a68c67d5 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Emplace_reallocate<struct ledger::Account>(struct ledger::Account *const, struct ledger::Account &&) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:916
-    #5 0x7ff7a68caa89 in std::vector<ledger::Account,std::allocator<ledger::Account> >::_Emplace_one_at_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:848
-    #6 0x7ff7a68caa89 in std::vector<ledger::Account,std::allocator<ledger::Account> >::push_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:938
-    #7 0x7ff7a68caa89 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:23
-    #8 0x7ff7a68b1459 in main before\src\main.cpp:47
-    #9 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #10 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #11 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #12 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+    #0 0x7fffa088e596  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005e596)
+    #1 0x7ff754ae59c8 in std::_Deallocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:289
+    #2 0x7ff754ae59c8 in std::allocator<ledger::Account>::deallocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:985
+    #3 0x7ff754ae59c8 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Change_array(struct ledger::Account *const, unsigned __int64, unsigned __int64) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:2072
+    #4 0x7ff754ae67d5 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Emplace_reallocate<struct ledger::Account>(struct ledger::Account *const, struct ledger::Account &&) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:916
+    #5 0x7ff754aeaa89 in std::vector<ledger::Account,std::allocator<ledger::Account> >::_Emplace_one_at_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:848
+    #6 0x7ff754aeaa89 in std::vector<ledger::Account,std::allocator<ledger::Account> >::push_back C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:938
+    #7 0x7ff754aeaa89 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:23
+    #8 0x7ff754ad1459 in main before\src\main.cpp:47
+    #9 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #10 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #11 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #12 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
 previously allocated by thread T0 here:
-    #0 0x7ffb091ad9cf  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005d9cf)
-    #1 0x7ff7a68c5180 in std::_Default_allocate_traits::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:136
-    #2 0x7ff7a68c5180 in std::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:256
-    #3 0x7ff7a68c5180 in std::allocator<ledger::Account>::allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:990
-    #4 0x7ff7a68c5180 in std::_Allocate_at_least_helper C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:2303
-    #5 0x7ff7a68c5180 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Reallocate<0>(unsigned __int64 &) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1653
-    #6 0x7ff7a68b4de2 in std::vector<ledger::Account,std::allocator<ledger::Account> >::reserve C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1730
-    #7 0x7ff7a68b4de2 in ledger::load_accounts(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\ledger.cpp:71
-    #8 0x7ff7a68ca721 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:11
-    #9 0x7ff7a68b1459 in main before\src\main.cpp:47
-    #10 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #11 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #12 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #13 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+    #0 0x7fffa088d9cf  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005d9cf)
+    #1 0x7ff754ae5180 in std::_Default_allocate_traits::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:136
+    #2 0x7ff754ae5180 in std::_Allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:256
+    #3 0x7ff754ae5180 in std::allocator<ledger::Account>::allocate C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:990
+    #4 0x7ff754ae5180 in std::_Allocate_at_least_helper C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory:2303
+    #5 0x7ff754ae5180 in std::vector<struct ledger::Account, class std::allocator<struct ledger::Account>>::_Reallocate<0>(unsigned __int64 &) C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1653
+    #6 0x7ff754ad4de2 in std::vector<ledger::Account,std::allocator<ledger::Account> >::reserve C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector:1730
+    #7 0x7ff754ad4de2 in ledger::load_accounts(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\ledger.cpp:71
+    #8 0x7ff754aea721 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\report.cpp:11
+    #9 0x7ff754ad1459 in main before\src\main.cpp:47
+    #10 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #11 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #12 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #13 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
 SUMMARY: AddressSanitizer: heap-use-after-free before\src\report.cpp:32 in ledger::cmd_report(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)
 Shadow bytes around the buggy address:
-  0x1250f6e9ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x1250f6e9ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x1250f6ea0000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1250f6ea0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
-  0x1250f6ea0100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
-=>0x1250f6ea0180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd[fd]
-  0x1250f6ea0200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
-  0x1250f6ea0280: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
-  0x1250f6ea0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1250f6ea0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1250f6ea0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11d5aad9ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11d5aad9ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11d5aada0000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11d5aada0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x11d5aada0100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x11d5aada0180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd[fd]
+  0x11d5aada0200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x11d5aada0280: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x11d5aada0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11d5aada0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11d5aada0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -77,6 +77,6 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==7716==ABORTING
+==9388==ABORTING
 
 exit code: 1

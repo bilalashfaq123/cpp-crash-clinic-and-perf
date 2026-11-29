@@ -3,5 +3,12 @@
 # preset: win-asan
 
 > build\win-asan\before\ledger_before.exe transfer data\accounts.csv data\transfers.csv --threads 4
+Transfer run: 400 transfers x 1 round(s) on 4 worker threads
+  applied    400
+  rejected   0 (insufficient funds)
+  processed  400 of 400  [OK]
+  volume     $5,096,311.34
+  money      $16,065,913.99 before, $16,065,913.99 after  [OK]
+  elapsed    5.9 ms
 
-TIMEOUT: no exit after 30 s, process killed (hung)
+exit code: 0

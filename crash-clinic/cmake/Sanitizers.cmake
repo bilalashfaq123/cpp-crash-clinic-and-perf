@@ -69,7 +69,9 @@ function(clinic_configure target variant)
         "${CLINIC_CLANG_RT_DIR}/clang_rt.ubsan_standalone_cxx-x86_64.lib")
     endif()
   else()
-    target_compile_options(${target} PRIVATE -fsanitize=${CLINIC_SANITIZER})
+    # _FORTIFY_SOURCE (on by default in Ubuntu's GCC) wraps memcpy & co. and
+    # hides the exact bug type from ASan, so it is switched off here.
+    target_compile_options(${target} PRIVATE -fsanitize=${CLINIC_SANITIZER} -U_FORTIFY_SOURCE)
     target_link_options(${target} PRIVATE -fsanitize=${CLINIC_SANITIZER})
   endif()
 

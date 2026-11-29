@@ -63,6 +63,7 @@ function Invoke-Check {
         [regex]::Matches($text, 'runtime error: ([^:\r\n]+?)(?: of| cannot|:|\r|\n)') | ForEach-Object { "UBSan $($_.Groups[1].Value)" }
         if ($text -match 'Detected memory leaks') { 'CRT memory leaks' }
         if ($code -eq 'timeout') { 'hang (deadlock)' }
+        if ($text -match 'MISMATCH') { 'wrong counters (data race)' }
     ) | Select-Object -Unique
     $result = if ($finding) { $finding -join ', ' } else { 'clean' }
     [pscustomobject]@{ Check = $Name; Tool = $Tool; Exit = $code; Result = $result }

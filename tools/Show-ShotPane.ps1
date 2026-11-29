@@ -14,7 +14,9 @@ param(
     [string]$CleanMessage = '',
     [string]$PromptText = 'PS crash-clinic> ',
     [int]$FontHeight = 15,
-    [switch]$Native   # run $Exe from PATH (e.g. wsl) and do not echo a command line
+    [switch]$Native,     # run $Exe from PATH (e.g. wsl) and do not echo a command line
+    [int[]]$Rect,        # x, y, width, height of the window (instead of -Side)
+    [switch]$LayoutOnly  # only size and place the window (used by video_driver.ps1)
 )
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -34,6 +36,20 @@ public static class ShotConsole {
     static extern bool SetCurrentConsoleFontEx(IntPtr h, bool max, ref FontInfoEx f);
     [DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
     [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr w, int x, int y, int cx, int cy, bool r);
+    [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr w, out RECT r);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr w, int attr, out RECT r, int size);
+    // Windows 10 windows have invisible resize borders; this places the
+    // *visible* frame exactly on the requested rectangle, so two panes meet
+    // without a strip of the desktop between them.
+    public static void PlaceVisible(IntPtr w, int x, int y, int cx, int cy) {
+        MoveWindow(w, x, y, cx, cy, true);
+        RECT win, vis;
+        if (!GetWindowRect(w, out win)) return;
+        if (DwmGetWindowAttribute(w, 9, out vis, Marshal.SizeOf(typeof(RECT))) != 0) return;
+        int l = vis.Left - win.Left, t = vis.Top - win.Top, r = win.Right - vis.Right, b = win.Bottom - vis.Bottom;
+        MoveWindow(w, x - l, y - t, cx + l + r, cy + t + b, true);
+    }
     public static void SetFont(string face, short height) {
         var f = new FontInfoEx();
         f.cbSize = (uint)Marshal.SizeOf(f); f.Y = height; f.FontFamily = 54; f.FontWeight = 400; f.FaceName = face;
@@ -59,12 +75,15 @@ switch ($Side) {
     'Right' { $x = $area.X + $half; $w = $area.Width - $half }
     'Full'  { $x = $area.X;         $w = $area.Width }
 }
-[void][ShotConsole]::MoveWindow([ShotConsole]::GetConsoleWindow(), $x, $area.Y, $w, $area.Height, $true)
+$y = $area.Y; $h = $area.Height
+if ($Rect) { $x, $y, $w, $h = $Rect }
+[ShotConsole]::PlaceVisible([ShotConsole]::GetConsoleWindow(), $x, $y, $w, $h)
 Start-Sleep -Milliseconds 300
 $fit = $raw.WindowSize
 try { $raw.BufferSize = New-Object Management.Automation.Host.Size $fit.Width, 3000 } catch {}
 try { $raw.WindowSize = New-Object Management.Automation.Host.Size $fit.Width, ([math]::Min($fit.Height, $raw.MaxWindowSize.Height)) } catch {}
 Clear-Host
+if ($LayoutOnly) { return }
 
 Set-Location $WorkDir
 $promptValue = $PromptText
@@ -95,10 +114,13 @@ $last = $raw.CursorPosition.Y
 if ($last -ge $raw.WindowSize.Height) {
     $width = $raw.BufferSize.Width
     for ($row = 0; $row -le $last; $row++) {
-        $rect = New-Object Management.Automation.Host.Rectangle 0, $row, ($width - 1), $row
-        $text = -join ($raw.GetBufferContents($rect) | ForEach-Object { $_.Character })
+        $lineRect = New-Object Management.Automation.Host.Rectangle 0, $row, ($width - 1), $row
+        $text = -join ($raw.GetBufferContents($lineRect) | ForEach-Object { $_.Character })
         if ($text -match 'ERROR: (AddressSanitizer|LeakSanitizer)|runtime error:|WARNING: ThreadSanitizer|HEAP SUMMARY') {
             $raw.WindowPosition = New-Object Management.Automation.Host.Coordinates 0, ([math]::Max(0, $row - 1))
+            # Hold the view here: printing the prompt would scroll back to the
+            # bottom. Any key releases it (the rest of the report is below).
+            $null = $raw.ReadKey('NoEcho,IncludeKeyDown')
             break
         }
     }

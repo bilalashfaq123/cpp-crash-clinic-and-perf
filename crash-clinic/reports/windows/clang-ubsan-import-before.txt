@@ -4,61 +4,61 @@
 
 > build\win-clang-asan-ubsan\before\ledger_before.exe import data\accounts.csv
 before\src\legacy_export.cpp:39:50: runtime error: signed integer overflow: 556191509 * 31 cannot be represented in type 'int'
-    #0 0x7ff7a68c9ae2 in ledger::`anonymous namespace'::export_checksum before\src\legacy_export.cpp:39
-    #1 0x7ff7a68c8b84 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:50
-    #2 0x7ff7a68b13a3 in main before\src\main.cpp:46
-    #3 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #4 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #5 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #6 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+    #0 0x7ff754ae9ae2 in ledger::`anonymous namespace'::export_checksum before\src\legacy_export.cpp:39
+    #1 0x7ff754ae8b84 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:50
+    #2 0x7ff754ad13a3 in main before\src\main.cpp:46
+    #3 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #4 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #5 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #6 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
 SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior before\src\legacy_export.cpp:39:50 
 before\src\legacy_export.cpp:40:21: runtime error: signed integer overflow: 1878068493 * 31 cannot be represented in type 'int'
-    #0 0x7ff7a68c9c1a in ledger::`anonymous namespace'::export_checksum before\src\legacy_export.cpp:40
-    #1 0x7ff7a68c8b84 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:50
-    #2 0x7ff7a68b13a3 in main before\src\main.cpp:46
-    #3 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #4 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #5 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #6 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+    #0 0x7ff754ae9c1a in ledger::`anonymous namespace'::export_checksum before\src\legacy_export.cpp:40
+    #1 0x7ff754ae8b84 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:50
+    #2 0x7ff754ad13a3 in main before\src\main.cpp:46
+    #3 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #4 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #5 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #6 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
 SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior before\src\legacy_export.cpp:40:21 
 =================================================================
-==7372==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x11497c2a0898 at pc 0x7ffb0919adec bp 0x001f7716ece0 sp 0x001f7716ed28
-WRITE of size 25 at 0x11497c2a0898 thread T0
-    #0 0x7ffb0919adeb  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18004adeb)
-    #1 0x7ff7a68c9dae in ledger::`anonymous namespace'::to_legacy before\src\legacy_export.cpp:24
-    #2 0x7ff7a68c8d24 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:55
-    #3 0x7ff7a68b13a3 in main before\src\main.cpp:46
-    #4 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #5 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #6 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #7 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+==9448==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x123f7c2a0898 at pc 0x7fffa087adec bp 0x00e486bdeaa0 sp 0x00e486bdeae8
+WRITE of size 25 at 0x123f7c2a0898 thread T0
+    #0 0x7fffa087adeb  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18004adeb)
+    #1 0x7ff754ae9dae in ledger::`anonymous namespace'::to_legacy before\src\legacy_export.cpp:24
+    #2 0x7ff754ae8d24 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:55
+    #3 0x7ff754ad13a3 in main before\src\main.cpp:46
+    #4 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #5 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #6 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #7 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
-0x11497c2a0898 is located 0 bytes after 24-byte region [0x11497c2a0880,0x11497c2a0898)
+0x123f7c2a0898 is located 0 bytes after 24-byte region [0x123f7c2a0880,0x123f7c2a0898)
 allocated by thread T0 here:
-    #0 0x7ffb091adacf  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005dacf)
-    #1 0x7ff7a68c9d46 in ledger::`anonymous namespace'::to_legacy before\src\legacy_export.cpp:23
-    #2 0x7ff7a68c8d24 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:55
-    #3 0x7ff7a68b13a3 in main before\src\main.cpp:46
-    #4 0x7ff7a68fe6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
-    #5 0x7ff7a68fe6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
-    #6 0x7ffb8afb7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
-    #7 0x7ffb8b45cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+    #0 0x7fffa088dacf  (build\win-clang-asan-ubsan\before\clang_rt.asan_dynamic-x86_64.dll+0x18005dacf)
+    #1 0x7ff754ae9d46 in ledger::`anonymous namespace'::to_legacy before\src\legacy_export.cpp:23
+    #2 0x7ff754ae8d24 in ledger::cmd_import(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &) before\src\legacy_export.cpp:55
+    #3 0x7ff754ad13a3 in main before\src\main.cpp:46
+    #4 0x7ff754b1e6b3 in invoke_main D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+    #5 0x7ff754b1e6b3 in __scrt_common_main_seh D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+    #6 0x7ff8116a7373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #7 0x7ff812f3cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow before\src\legacy_export.cpp:24 in ledger::`anonymous namespace'::to_legacy
 Shadow bytes around the buggy address:
-  0x11497c2a0600: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
-  0x11497c2a0680: fd fd fa fa 00 00 00 01 fa fa 00 00 07 fc fa fa
-  0x11497c2a0700: 00 00 03 fc fa fa 00 00 00 fc fa fa 00 00 01 fc
-  0x11497c2a0780: fa fa 00 00 06 fc fa fa 00 00 07 fc fa fa 00 00
-  0x11497c2a0800: 06 fc fa fa 00 00 06 fc fa fa 00 00 00 03 fa fa
-=>0x11497c2a0880: 00 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa
-  0x11497c2a0900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x11497c2a0980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x11497c2a0a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x11497c2a0a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x11497c2a0b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0600: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x123f7c2a0680: fd fd fa fa 00 00 00 01 fa fa 00 00 07 fc fa fa
+  0x123f7c2a0700: 00 00 03 fc fa fa 00 00 00 fc fa fa 00 00 01 fc
+  0x123f7c2a0780: fa fa 00 00 06 fc fa fa 00 00 07 fc fa fa 00 00
+  0x123f7c2a0800: 06 fc fa fa 00 00 06 fc fa fa 00 00 00 03 fa fa
+=>0x123f7c2a0880: 00 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x123f7c2a0b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -78,6 +78,6 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==7372==ABORTING
+==9448==ABORTING
 
 exit code: 1

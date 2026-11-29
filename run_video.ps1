@@ -51,13 +51,26 @@ clinic_configure(ledger "demo")
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $plainPath = $env:PATH
-. ..\..\tools\Import-VsDevEnv.ps1
-if (-not (Test-Path build\build.ninja)) {
-    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=cl -DCLINIC_SANITIZER=address | Out-Null
+
+# A build tree configured from another path (for example the V: drive that
+# make_video.ps1 maps) cannot be reused here: start it again.
+$cache = 'build\CMakeCache.txt'
+if (Test-Path $cache) {
+    $src = (Select-String -Path $cache -Pattern '^CMAKE_HOME_DIRECTORY:INTERNAL=(.*)$').Matches[0].Groups[1].Value
+    if (($src -replace '/', '\').TrimEnd('\') -ne $PSScriptRoot.TrimEnd('\')) { Remove-Item -Recurse -Force build }
 }
-cmake --build build | Out-Null
-if ($LASTEXITCODE) { cmake --build build; return }
-$env:PATH = $plainPath   # the VS PATH makes ASan print full C++ signatures
+
+# Only load the MSVC environment (a few seconds) when something must be built.
+$upToDate = (Test-Path build\build.ninja) -and ((ninja -C build -n 2>$null) -match 'no work to do')
+if (-not $upToDate) {
+    . ..\..\tools\Import-VsDevEnv.ps1
+    if (-not (Test-Path build\build.ninja)) {
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=cl -DCLINIC_SANITIZER=address | Out-Null
+    }
+    cmake --build build | ForEach-Object { Write-Host $_ -ForegroundColor DarkGray }
+    if ($LASTEXITCODE) { return }
+    $env:PATH = $plainPath   # the VS PATH makes ASan print full C++ signatures
+}
 $env:ASAN_OPTIONS = "strip_path_prefix=`"$PSScriptRoot\`":print_legend=0:malloc_context_size=6:stack_trace_format=`"    #%n %f %L`""
 Write-Host '> ledger report ..\data\accounts.csv' -ForegroundColor Yellow
 .\build\ledger.exe report ..\data\accounts.csv

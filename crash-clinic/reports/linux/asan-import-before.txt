@@ -1,0 +1,60 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ ./build/asan/before/ledger_before import data/accounts.csv
+/tmp/crash-clinic/before/src/legacy_export.cpp:39:50: runtime error: signed integer overflow: 556191509 * 31 cannot be represented in type 'int'
+/tmp/crash-clinic/before/src/legacy_export.cpp:40:21: runtime error: signed integer overflow: 1878068493 * 31 cannot be represented in type 'int'
+=================================================================
+==3524==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x70651ede08f8 at pc 0x743520b28d2d bp 0x7ffda0fc91d0 sp 0x7ffda0fc8978
+WRITE of size 25 at 0x70651ede08f8 thread T0
+    #0 0x743520b28d2c in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:117
+    #1 0x6541368454a2 in to_legacy /tmp/crash-clinic/before/src/legacy_export.cpp:24
+    #2 0x6541368454a2 in ledger::cmd_import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/legacy_export.cpp:55
+    #3 0x654136809774 in main /tmp/crash-clinic/before/src/main.cpp:46
+    #4 0x74351fa2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #5 0x74351fa2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x65413680a4a4 in _start (/tmp/crash-clinic/build/asan/before/ledger_before+0xa04a4) (BuildId: 2125b8aeae9a42d5efb4eb29d44b5ad46c07b48a)
+
+0x70651ede08f8 is located 0 bytes after 24-byte region [0x70651ede08e0,0x70651ede08f8)
+allocated by thread T0 here:
+    #0 0x743520b2c8cf in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:111
+    #1 0x65413684530f in to_legacy /tmp/crash-clinic/before/src/legacy_export.cpp:23
+    #2 0x65413684530f in ledger::cmd_import(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/legacy_export.cpp:55
+    #3 0x654136809774 in main /tmp/crash-clinic/before/src/main.cpp:46
+    #4 0x74351fa2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #5 0x74351fa2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x65413680a4a4 in _start (/tmp/crash-clinic/build/asan/before/ledger_before+0xa04a4) (BuildId: 2125b8aeae9a42d5efb4eb29d44b5ad46c07b48a)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/crash-clinic/before/src/legacy_export.cpp:24 in to_legacy
+Shadow bytes around the buggy address:
+  0x70651ede0600: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x70651ede0680: fd fd fa fa fd fd fd fd fa fa 00 00 00 01 fa fa
+  0x70651ede0700: 00 00 07 fa fa fa 00 00 03 fa fa fa 00 00 00 fa
+  0x70651ede0780: fa fa 00 00 01 fa fa fa 00 00 06 fa fa fa 00 00
+  0x70651ede0800: 07 fa fa fa 00 00 06 fa fa fa 00 00 06 fa fa fa
+=>0x70651ede0880: 00 00 00 03 fa fa 00 00 00 fa fa fa 00 00 00[fa]
+  0x70651ede0900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70651ede0980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70651ede0a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70651ede0a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70651ede0b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3524==ABORTING
+exit code: 1

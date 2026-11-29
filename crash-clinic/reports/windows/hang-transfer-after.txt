@@ -4,11 +4,11 @@
 
 > build\win-release\after\ledger_after.exe transfer data\accounts.csv data\transfers.csv --threads 4 --repeat 2000
 Transfer run: 400 transfers x 2000 round(s) on 4 worker threads
-  applied    598475
-  rejected   201525 (insufficient funds)
+  applied    612237
+  rejected   187763 (insufficient funds)
   processed  800000 of 800000  [OK]
-  volume     $6,729,289,591.84
+  volume     $6,949,793,915.06
   money      $16,065,913.99 before, $16,065,913.99 after  [OK]
-  elapsed    99.6 ms
+  elapsed    127.7 ms
 
 exit code: 0

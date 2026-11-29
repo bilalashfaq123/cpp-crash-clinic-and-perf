@@ -38,14 +38,19 @@ def load():
         for line in (RESULTS / "hardware.txt").read_text(encoding="utf-8-sig").splitlines()
         if ": " in line
     )
-    return rows, hw
+    sessions_file = RESULTS / "sessions.csv"
+    sessions = []
+    if sessions_file.exists():
+        with open(sessions_file, newline="", encoding="utf-8-sig") as f:
+            sessions = [float(r["speedup"]) for r in csv.DictReader(f)]
+    return rows, hw, sessions
 
 
 def fmt_time(ms: float) -> str:
     return f"{ms / 1000:.2f} s" if ms >= 1000 else f"{ms:.0f} ms"
 
 
-def draw(rows, hw, path: Path, dpi: int):
+def draw(rows, hw, sessions, path: Path, dpi: int):
     fig, ax = plt.subplots(figsize=(12.8, 7.69), dpi=dpi)
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
@@ -84,11 +89,19 @@ def draw(rows, hw, path: Path, dpi: int):
     compiler = f"MSVC {v.group(1)}, Release /O2, x64" if v else hw.get("compiler", "")
     os_name = re.sub(r"Microsoft |\s+\d+\.\d+\.\d+$", "", hw.get("os", "?"))
 
-    fig.text(0.035, 0.93, f"C++ log analysis: same output, {float(last['speedup']):.0f}x faster",
+    # Headline: the range over every measured session (sessions.csv), not
+    # just the session drawn below, so the figure is not the best case.
+    if len(sessions) > 1:
+        lo, hi = min(sessions), max(sessions)
+        headline = f"over {int(lo // 10 * 10)}x faster" if lo >= 10 else f"{lo:.0f}-{hi:.0f}x faster"
+        spread = f"Across {len(sessions)} measured sessions: {lo:.0f}x to {hi:.0f}x. "
+    else:
+        headline, spread = f"{float(last['speedup']):.0f}x faster", ""
+    fig.text(0.035, 0.93, f"C++ log analysis: same output, {headline}",
              fontsize=24, fontweight="bold", color=TEXT_PRIMARY, ha="left")
     fig.text(0.035, 0.885,
-             f"Median wall time of {first['runs']} runs per version on a {lines}-line ({mb} MB) "
-             "web access log, including the file read.",
+             f"{spread}Bars: one session, median of {first['runs']} runs per version, {lines}-line ({mb} MB) "
+             "log, file read included.",
              fontsize=12.5, color=TEXT_SECONDARY, ha="left")
     fig.text(0.035, 0.03, f"Measured on {cpu}, {hw.get('ram', '?')} RAM, {os_name}, {compiler}.",
              fontsize=10.5, color=TEXT_SECONDARY, ha="left")
@@ -99,9 +112,9 @@ def draw(rows, hw, path: Path, dpi: int):
 
 
 def main():
-    rows, hw = load()
-    draw(rows, hw, RESULTS / "benchmark_chart.png", 200)
-    draw(rows, hw, RESULTS / "benchmark_chart_1280x769.png", 100)
+    rows, hw, sessions = load()
+    draw(rows, hw, sessions, RESULTS / "benchmark_chart.png", 200)
+    draw(rows, hw, sessions, RESULTS / "benchmark_chart_1280x769.png", 100)
     print("wrote", RESULTS / "benchmark_chart.png")
     print("wrote", RESULTS / "benchmark_chart_1280x769.png")
 

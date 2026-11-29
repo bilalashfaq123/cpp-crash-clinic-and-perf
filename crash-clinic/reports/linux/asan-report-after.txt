@@ -1,0 +1,21 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ ./build/asan/after/ledger_after report data/accounts.csv
+ID     OWNER                                     BALANCE
+1001   Harbor Street Bakery Ltd              $327,760.01
+1002   Juniper Logistics GmbH                $865,609.67
+1003   Ana Lucia Ferreira                  $1,356,930.45
+1004   Northgate Dental Clinic             $1,381,913.63
+1005   Tomasz Wieczorek                    $1,745,309.37
+1006   Blue Kettle Coffee Co               $2,316,546.49
+1007   Riverside Climbing Gym                $283,513.68
+1008   Mei Lin Okafor                      $2,381,291.00
+1009   Oakfield Print Studio                 $607,374.90
+1010   Copperline Electrical               $1,621,379.37
+1011   Samir Haddad                        $1,676,283.68
+1012   Lakeshore Veterinary Group          $1,502,001.74
+--------------------------------------------------------
+       TOTAL                              $16,065,913.99
+
+Largest account: Mei Lin Okafor, $2,381,291.00 (14.8% of total)
+exit code: 0

@@ -1,0 +1,61 @@
+# valgrind callgrind, v1, 100000 lines, g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+--------------------------------------------------------------------------------
+Profile data file '/tmp/logstat/build/callgrind_v1.out' (creator: callgrind-3.26.0)
+--------------------------------------------------------------------------------
+I1 cache: 
+D1 cache: 
+LL cache: 
+Timerange: Basic block 0 - 68308099
+Trigger: Program termination
+Profiled target:  /tmp/logstat/build/logstat /tmp/logstat/build/access_100000.log --variant v1 (PID 534, part 1)
+Events recorded:  Ir
+Events shown:     Ir
+Event sort order: Ir
+Thresholds:       99
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir                   
+--------------------------------------------------------------------------------
+264,653,250 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                    file:function
+--------------------------------------------------------------------------------
+264,653,250 (100.0%)  ???:0x00000000000232c0 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+262,707,697 (99.26%)  ???:(below main) [/tmp/logstat/build/logstat]
+262,707,685 (99.26%)  ./csu/../csu/libc-start.c:__libc_start_main@@GLIBC_2.34 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+262,707,514 (99.26%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main) [/usr/lib/x86_64-linux-gnu/libc.so.6]
+262,696,224 (99.26%)  /tmp/logstat/src/main.cpp:main [/tmp/logstat/build/logstat]
+262,569,365 (99.21%)  /tmp/logstat/src/v1_manual_parse.cpp:logstat::analyze_v1_manual_parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [/tmp/logstat/build/logstat]
+150,617,339 (56.91%)  /tmp/logstat/src/line_parser.hpp:logstat::parse_line(std::basic_string_view<char, std::char_traits<char> >, logstat::ParsedLine&) [/tmp/logstat/build/logstat]
+ 38,829,978 (14.67%)  /tmp/logstat/src/line_parser.hpp:bool logstat::detail::Cursor::run<logstat::detail::Cursor::token(std::basic_string_view<char, std::char_traits<char> >&)::{lambda(char)#1}>(std::basic_string_view<char, std::char_traits<char> >&, logstat::detail::Cursor::token(std::basic_string_view<char, std::char_traits<char> >&)::{lambda(char)#1}) [clone .isra.0] [/tmp/logstat/build/logstat]
+ 38,603,485 (14.59%)  /usr/include/c++/15/bits/basic_string.h:logstat::analyze_v1_manual_parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+ 36,504,176 (13.79%)  /tmp/logstat/src/line_parser.hpp:bool logstat::detail::Cursor::run<bool (*)(char)>(std::basic_string_view<char, std::char_traits<char> >&, bool (*)(char)) [/tmp/logstat/build/logstat]
+ 32,933,167 (12.44%)  /usr/include/c++/15/bits/char_traits.h:logstat::analyze_v1_manual_parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+ 27,366,665 (10.34%)  ???:0x00000000040059f0 [???]
+ 27,166,663 (10.27%)  ???:std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char) [/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35]
+ 23,536,346 ( 8.89%)  /usr/include/c++/15/bits/stl_iterator.h:void std::__introsort_loop<__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, __gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]'2 [/tmp/logstat/build/logstat]
+ 20,728,975 ( 7.83%)  /usr/include/c++/15/bits/stl_algo.h:void std::__introsort_loop<__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, __gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]'2
+ 18,086,781 ( 6.83%)  /tmp/logstat/src/line_parser.hpp:bool logstat::detail::to_int<long>(std::basic_string_view<char, std::char_traits<char> >, long&) [/tmp/logstat/build/logstat]
+ 17,602,398 ( 6.65%)  ./string/../sysdeps/x86_64/multiarch/memchr-sse2.S:__memchr_sse2 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+ 15,988,734 ( 6.04%)  /usr/include/c++/15/charconv:bool logstat::detail::to_int<long>(std::basic_string_view<char, std::char_traits<char> >, long&)
+ 11,726,972 ( 4.43%)  ???:0x0000000004005830 [???]
+ 10,991,473 ( 4.15%)  /tmp/logstat/src/report.cpp:logstat::summarize_by_sorting(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, logstat::RouteAccumulator const&) [/tmp/logstat/build/logstat]
+  9,476,777 ( 3.58%)  /usr/include/c++/15/bits/stl_algo.h:logstat::summarize_by_sorting(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, logstat::RouteAccumulator const&)
+  9,459,671 ( 3.57%)  /tmp/logstat/src/line_parser.hpp:logstat::analyze_v1_manual_parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  8,731,026 ( 3.30%)  ???:0x0000000004005670 [???]
+  8,662,743 ( 3.27%)  ./string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:memcpy@GLIBC_2.2.5 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+  8,133,469 ( 3.07%)  /usr/include/c++/15/bits/stl_iterator.h:void std::__introsort_loop<__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, __gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0] [/tmp/logstat/build/logstat]
+  7,809,323 ( 2.95%)  ./string/../sysdeps/x86_64/multiarch/memcmp-sse2.S:__memcmp_sse2 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+  7,551,312 ( 2.85%)  /usr/include/c++/15/bits/stl_algo.h:void std::__introsort_loop<__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, __gnu_cxx::__normal_iterator<long*, std::vector<long, std::allocator<long> > >, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]
+  7,411,275 ( 2.80%)  /tmp/logstat/src/line_parser.hpp:logstat::detail::is_digit(char) [/tmp/logstat/build/logstat]
+  6,973,190 ( 2.63%)  ???:0x000000000492bcb0 [???]
+  6,740,517 ( 2.55%)  ???:0x00000000040057a0 [???]
+  6,359,069 ( 2.40%)  ???:0x000000000492d7e0 [???]
+  6,155,661 ( 2.33%)  ???:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35]
+  5,694,699 ( 2.15%)  /tmp/logstat/src/line_parser.hpp:bool logstat::detail::to_int<int>(std::basic_string_view<char, std::char_traits<char> >, int&) [/tmp/logstat/build/logstat]
+  4,995,350 ( 1.89%)  /usr/include/c++/15/charconv:bool logstat::detail::to_int<int>(std::basic_string_view<char, std::char_traits<char> >, int&)
+  4,492,978 ( 1.70%)  /usr/include/c++/15/bits/stl_tree.h:logstat::analyze_v1_manual_parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)

@@ -61,9 +61,12 @@ private:
 
         // FIX (bug 5, deadlock): locking `from` then `to` meant a transfer
         // A->B and a transfer B->A could each hold one lock and wait forever
-        // for the other. std::scoped_lock takes both locks with a
-        // deadlock-avoidance algorithm, whatever the argument order.
-        std::scoped_lock both(from.mutex, to.mutex);
+        // for the other. Every thread now takes the two locks in the same
+        // global order (lower account id first), so no cycle can form.
+        LiveAccount& first = from.id < to.id ? from : to;
+        LiveAccount& second = from.id < to.id ? to : from;
+        std::lock_guard<std::mutex> first_lock(first.mutex);
+        std::lock_guard<std::mutex> second_lock(second.mutex);
 
         if (from.balance_cents < t.amount_cents) {
             ++rejected_;

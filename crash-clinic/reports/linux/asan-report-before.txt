@@ -1,0 +1,84 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ ./build/asan/before/ledger_before report data/accounts.csv
+ID     OWNER                                     BALANCE
+1001   Harbor Street Bakery Ltd              $327,760.01
+1002   Juniper Logistics GmbH                $865,609.67
+1003   Ana Lucia Ferreira                  $1,356,930.45
+1004   Northgate Dental Clinic             $1,381,913.63
+1005   Tomasz Wieczorek                    $1,745,309.37
+1006   Blue Kettle Coffee Co               $2,316,546.49
+1007   Riverside Climbing Gym                $283,513.68
+1008   Mei Lin Okafor                      $2,381,291.00=================================================================
+==3534==ERROR: AddressSanitizer: heap-use-after-free on address 0x748955be01f8 at pc 0x5ca96af90705 bp 0x7ffecd856110 sp 0x7ffecd856100
+READ of size 8 at 0x748955be01f8 thread T0
+    #0 0x5ca96af90704 in ledger::cmd_report(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/report.cpp:34
+    #1 0x5ca96af4fa44 in main /tmp/crash-clinic/before/src/main.cpp:47
+    #2 0x77295682a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x77295682a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x5ca96af504a4 in _start (/tmp/crash-clinic/build/asan/before/ledger_before+0xa04a4) (BuildId: 2125b8aeae9a42d5efb4eb29d44b5ad46c07b48a)
+
+0x748955be01f8 is located 376 bytes inside of 576-byte region [0x748955be0080,0x748955be02c0)
+freed by thread T0 here:
+    #0 0x77295792d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+    #1 0x5ca96af7f2db in std::__new_allocator<ledger::Account>::deallocate(ledger::Account*, unsigned long) /usr/include/c++/15/bits/new_allocator.h:172
+    #2 0x5ca96af7f2db in std::allocator_traits<std::allocator<ledger::Account> >::deallocate(std::allocator<ledger::Account>&, ledger::Account*, unsigned long) /usr/include/c++/15/bits/alloc_traits.h:649
+    #3 0x5ca96af7f2db in std::_Vector_base<ledger::Account, std::allocator<ledger::Account> >::_M_deallocate(ledger::Account*, unsigned long) /usr/include/c++/15/bits/stl_vector.h:396
+    #4 0x5ca96af7f2db in std::vector<ledger::Account, std::allocator<ledger::Account> >::_Guard_alloc::~_Guard_alloc() /usr/include/c++/15/bits/stl_vector.h:1883
+    #5 0x5ca96af7f2db in void std::vector<ledger::Account, std::allocator<ledger::Account> >::_M_realloc_append<ledger::Account>(ledger::Account&&) /usr/include/c++/15/bits/vector.tcc:640
+    #6 0x5ca96af8f87a in ledger::Account& std::vector<ledger::Account, std::allocator<ledger::Account> >::emplace_back<ledger::Account>(ledger::Account&&) /usr/include/c++/15/bits/vector.tcc:123
+    #7 0x5ca96af8f87a in std::vector<ledger::Account, std::allocator<ledger::Account> >::push_back(ledger::Account&&) /usr/include/c++/15/bits/stl_vector.h:1434
+    #8 0x5ca96af8f87a in ledger::cmd_report(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/report.cpp:23
+    #9 0x5ca96af4fa44 in main /tmp/crash-clinic/before/src/main.cpp:47
+    #10 0x77295682a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #11 0x77295682a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5ca96af504a4 in _start (/tmp/crash-clinic/build/asan/before/ledger_before+0xa04a4) (BuildId: 2125b8aeae9a42d5efb4eb29d44b5ad46c07b48a)
+
+previously allocated by thread T0 here:
+    #0 0x77295792c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+    #1 0x5ca96af6ca78 in std::__new_allocator<ledger::Account>::allocate(unsigned long, void const*) /usr/include/c++/15/bits/new_allocator.h:151
+    #2 0x5ca96af6ca78 in std::allocator_traits<std::allocator<ledger::Account> >::allocate(std::allocator<ledger::Account>&, unsigned long) /usr/include/c++/15/bits/alloc_traits.h:614
+    #3 0x5ca96af6ca78 in std::_Vector_base<ledger::Account, std::allocator<ledger::Account> >::_M_allocate(unsigned long) /usr/include/c++/15/bits/stl_vector.h:387
+    #4 0x5ca96af6ca78 in std::_Vector_base<ledger::Account, std::allocator<ledger::Account> >::_M_allocate(unsigned long) /usr/include/c++/15/bits/stl_vector.h:384
+    #5 0x5ca96af6ca78 in std::vector<ledger::Account, std::allocator<ledger::Account> >::reserve(unsigned long) /usr/include/c++/15/bits/vector.tcc:79
+    #6 0x5ca96af6254a in ledger::load_accounts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/ledger.cpp:71
+    #7 0x5ca96af8e1df in ledger::cmd_report(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/crash-clinic/before/src/report.cpp:11
+    #8 0x5ca96af4fa44 in main /tmp/crash-clinic/before/src/main.cpp:47
+    #9 0x77295682a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #10 0x77295682a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5ca96af504a4 in _start (/tmp/crash-clinic/build/asan/before/ledger_before+0xa04a4) (BuildId: 2125b8aeae9a42d5efb4eb29d44b5ad46c07b48a)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/crash-clinic/before/src/report.cpp:34 in ledger::cmd_report(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+Shadow bytes around the buggy address:
+  0x748955bdff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x748955bdff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x748955be0000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x748955be0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x748955be0100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x748955be0180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd[fd]
+  0x748955be0200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x748955be0280: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x748955be0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x748955be0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x748955be0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3534==ABORTING
+exit code: 1

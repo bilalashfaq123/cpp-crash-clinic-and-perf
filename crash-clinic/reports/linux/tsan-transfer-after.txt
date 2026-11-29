@@ -1,0 +1,11 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ setarch x86_64 -R ./build/tsan/after/ledger_after transfer data/accounts.csv data/transfers.csv --threads 4
+Transfer run: 400 transfers x 1 round(s) on 4 worker threads
+  applied    400
+  rejected   0 (insufficient funds)
+  processed  400 of 400  [OK]
+  volume     $5,096,311.34
+  money      $16,065,913.99 before, $16,065,913.99 after  [OK]
+  elapsed    2.6 ms
+exit code: 0

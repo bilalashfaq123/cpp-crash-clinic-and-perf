@@ -13,5 +13,8 @@ __pycache__/
 # large generated data (regenerate with gen_logs, about 95 MB per 1M lines)
 perf-case-study/data/*.log
 
+# gig video (upload to Fiverr directly; regenerate with make_video.ps1)
+gallery/*.mp4
+
 # scratch copy made by run_video.ps1
 crash-clinic/video-demo/

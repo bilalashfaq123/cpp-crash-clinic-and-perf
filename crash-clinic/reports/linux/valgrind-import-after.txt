@@ -1,0 +1,32 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ valgrind --leak-check=full --show-leak-kinds=definite,indirect --error-exitcode=99 ./build/memcheck/after/ledger_after import data/accounts.csv
+==3556== Memcheck, a memory error detector
+==3556== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==3556== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==3556== Command: ./build/memcheck/after/ledger_after import data/accounts.csv
+==3556== 
+# LEGACY EXPORT v2  records=12  checksum=deb3d760
+001001|Harbor Street Bakery Ltd    |       32776001
+001002|Juniper Logistics GmbH      |       86560967
+001003|Ana Lucia Ferreira          |      135693045
+001004|Northgate Dental Clinic     |      138191363
+001005|Tomasz Wieczorek            |      174530937
+001006|Blue Kettle Coffee Co       |      231654649
+001007|Riverside Climbing Gym      |       28351368
+001008|Mei Lin Okafor              |      238129100
+001009|Oakfield Print Studio       |       60737490
+001010|Copperline Electrical       |      162137937
+001011|Samir Haddad                |      167628368
+001012|Lakeshore Veterinary Group  |      150200174
+# exported 12 records
+==3556== 
+==3556== HEAP SUMMARY:
+==3556==     in use at exit: 0 bytes in 0 blocks
+==3556==   total heap usage: 92 allocs, 92 frees, 88,320 bytes allocated
+==3556== 
+==3556== All heap blocks were freed -- no leaks are possible
+==3556== 
+==3556== For lists of detected and suppressed errors, rerun with: -s
+==3556== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+exit code: 0

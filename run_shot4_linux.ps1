@@ -1,13 +1,16 @@
 # Extra shot (Linux tools through WSL): the buggy build on the left, the fixed
 # build on the right, under Valgrind (memory leak) or ThreadSanitizer
-# (data race + lock-order inversion).
+# (data race, or lock-order inversion = potential deadlock).
 #
-#   powershell -ExecutionPolicy Bypass -File run_shot4_linux.ps1 [-Tool valgrind|tsan]
+#   powershell -ExecutionPolicy Bypass -File run_shot4_linux.ps1 [-Tool valgrind|tsan|tsan-deadlock]
+#
+# The TSan panes stop at the first report so it fits the window; the full
+# runs are in crash-clinic/reports/linux/.
 #
 # Needs WSL Ubuntu with: sudo apt install -y build-essential cmake ninja-build valgrind
 
 [CmdletBinding()]
-param([ValidateSet('valgrind', 'tsan')] [string]$Tool = 'valgrind', [string]$Distro = 'Ubuntu')
+param([ValidateSet('valgrind', 'tsan', 'tsan-deadlock')] [string]$Tool = 'valgrind', [string]$Distro = 'Ubuntu')
 
 $ErrorActionPreference = 'Stop'
 $clinic = Join-Path $PSScriptRoot 'crash-clinic'
@@ -25,11 +28,16 @@ try {
     if ($LASTEXITCODE) { throw 'Linux build failed' }
 } finally { Pop-Location }
 
-$what = @{ valgrind = 'Valgrind memcheck, ledger history (memory leak)'; tsan = 'ThreadSanitizer, ledger transfer (data race, deadlock)' }[$Tool]
+$what = @{
+    valgrind        = 'Valgrind memcheck, ledger history (memory leak)'
+    tsan            = 'ThreadSanitizer, ledger transfer (data race)'
+    'tsan-deadlock' = 'ThreadSanitizer, ledger transfer (lock-order inversion)'
+}[$Tool]
 $wslArgs = "-d $Distro -- bash scripts/shot_linux.sh $Tool"
+$font = @{ valgrind = 15; tsan = 10; 'tsan-deadlock' = 13 }[$Tool]  # TSan reports are long
 $null = Open-ShotWindow -Side Left -Native -Title "BEFORE - $Tool" -WorkDir $clinic -Exe 'wsl.exe' `
-    -Arguments "$wslArgs before" -Banner " BEFORE: buggy build, $what "
+    -FontHeight $font -Arguments "$wslArgs before" -Banner " BEFORE: buggy build, $what "
 Start-Sleep -Seconds 2
 $null = Open-ShotWindow -Side Right -Native -Title "AFTER - $Tool" -WorkDir $clinic -Exe 'wsl.exe' `
-    -Arguments "$wslArgs after" -Banner ' AFTER: fixed build, same tool, same input '
+    -FontHeight $font -Arguments "$wslArgs after" -Banner ' AFTER: fixed build, same tool, same input '
 Write-Host 'Two windows are open. Capture the screen, then close them.'

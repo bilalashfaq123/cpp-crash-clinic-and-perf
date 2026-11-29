@@ -1,5 +1,5 @@
 # 50 runs per build of: ledger transfer data\accounts.csv data\transfers.csv --threads 4
-# Release build (no sanitizer), 5 s timeout per run, 2026-11-28 18:49
+# Release build (no sanitizer), 5 s timeout per run, 2026-11-29 11:44
 
-ledger_before  ok  44   hung (deadlock)   3   wrong counters (data race)   3
+ledger_before  ok  49   hung (deadlock)   1   wrong counters (data race)   0
 ledger_after   ok  50   hung (deadlock)   0   wrong counters (data race)   0

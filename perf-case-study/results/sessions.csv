@@ -1,0 +1,4 @@
+session,date,how,v0_median_ms,v3_median_ms,speedup,digest
+1,2026-11-23,bench.ps1 -Runs 5 (published table and chart: runs.csv / summary.csv),22778.4,180.7,126.1,c58832738bfc8712
+2,2026-11-28,bench.ps1 -Runs 5 from a clean build,20297.2,172.3,117.8,c58832738bfc8712
+3,2026-11-29,independent re-run by a reviewer,16330,153,106.7,c58832738bfc8712

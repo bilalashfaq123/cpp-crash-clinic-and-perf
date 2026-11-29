@@ -1,0 +1,119 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ valgrind --tool=helgrind --error-exitcode=99 ./build/memcheck/before/ledger_before transfer data/accounts.csv data/transfers.csv --threads 4
+==3495== Helgrind, a thread error detector
+==3495== Copyright (C) 2007-2024, and GNU GPL'd, by OpenWorks LLP et al.
+==3495== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==3495== Command: ./build/memcheck/before/ledger_before transfer data/accounts.csv data/transfers.csv --threads 4
+==3495== 
+==3495== ---Thread-Announcement------------------------------------------
+==3495== 
+==3495== Thread #2 was created
+==3495==    at 0x4C99383: clone (clone.S:76)
+==3495==    by 0x4C994FE: __clone_internal_fallback (clone-internal.c:64)
+==3495==    by 0x4C994FE: __clone_internal (clone-internal.c:109)
+==3495==    by 0x4C058C4: create_thread (pthread_create.c:298)
+==3495==    by 0x4C065ED: pthread_create@@GLIBC_2.34 (pthread_create.c:863)
+==3495==    by 0x487D743: pthread_create_WRK (hg_intercepts.c:449)
+==3495==    by 0x4989FF0: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35)
+==3495==    by 0x401499E: std::thread::thread<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}, , void>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (std_thread.h:175)
+==3495==    by 0x40132ED: construct<std::thread, ledger::(anonymous namespace)::TransferEngine::run(const std::vector<ledger::Transfer>&, int, int)::<lambda()> > (new_allocator.h:191)
+==3495==    by 0x40132ED: construct<std::thread, ledger::(anonymous namespace)::TransferEngine::run(const std::vector<ledger::Transfer>&, int, int)::<lambda()> > (alloc_traits.h:674)
+==3495==    by 0x40132ED: void std::vector<std::thread, std::allocator<std::thread> >::_M_realloc_append<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (vector.tcc:586)
+==3495==    by 0x4012BCF: std::thread& std::vector<std::thread, std::allocator<std::thread> >::emplace_back<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (vector.tcc:123)
+==3495==    by 0x4011FCB: ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int) (transfer_engine.cpp:40)
+==3495==    by 0x4012442: ledger::cmd_transfer(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int) (transfer_engine.cpp:92)
+==3495==    by 0x4004CF6: main (main.cpp:60)
+==3495== 
+==3495== ----------------------------------------------------------------
+==3495== 
+==3495== Thread #2: lock order "0x4EC0CB0 before 0x4EC0BD0" violated
+==3495== 
+==3495== Observed (incorrect) order is: acquisition of lock at 0x4EC0BD0
+==3495==    at 0x487A0AA: mutex_lock_WRK (hg_intercepts.c:1003)
+==3495==    by 0x4015847: __gthread_mutex_lock (gthr-default.h:795)
+==3495==    by 0x4015847: std::mutex::lock() (std_mutex.h:115)
+==3495==    by 0x4015DF7: std::lock_guard<std::mutex>::lock_guard(std::mutex&) (std_mutex.h:252)
+==3495==    by 0x4012222: ledger::(anonymous namespace)::TransferEngine::apply(ledger::Transfer const&) (transfer_engine.cpp:62)
+==3495==    by 0x4011EDD: ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}::operator()() const (transfer_engine.cpp:41)
+==3495==    by 0x401579B: void std::__invoke_impl<void, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(std::__invoke_other, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:63)
+==3495==    by 0x401575E: std::__invoke_result<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>::type std::__invoke<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:98)
+==3495==    by 0x4015719: void std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) (std_thread.h:303)
+==3495==    by 0x40156ED: std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::operator()() (std_thread.h:310)
+==3495==    by 0x40156D1: std::thread::_State_impl<std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> > >::_M_run() (std_thread.h:255)
+==3495==    by 0x4989EF8: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35)
+==3495==    by 0x487D94A: mythread_wrapper (hg_intercepts.c:410)
+==3495== 
+==3495==  followed by a later acquisition of lock at 0x4EC0CB0
+==3495==    at 0x487A0AA: mutex_lock_WRK (hg_intercepts.c:1003)
+==3495==    by 0x4015847: __gthread_mutex_lock (gthr-default.h:795)
+==3495==    by 0x4015847: std::mutex::lock() (std_mutex.h:115)
+==3495==    by 0x4015DF7: std::lock_guard<std::mutex>::lock_guard(std::mutex&) (std_mutex.h:252)
+==3495==    by 0x4012239: ledger::(anonymous namespace)::TransferEngine::apply(ledger::Transfer const&) (transfer_engine.cpp:63)
+==3495==    by 0x4011EDD: ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}::operator()() const (transfer_engine.cpp:41)
+==3495==    by 0x401579B: void std::__invoke_impl<void, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(std::__invoke_other, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:63)
+==3495==    by 0x401575E: std::__invoke_result<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>::type std::__invoke<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:98)
+==3495==    by 0x4015719: void std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) (std_thread.h:303)
+==3495==    by 0x40156ED: std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::operator()() (std_thread.h:310)
+==3495==    by 0x40156D1: std::thread::_State_impl<std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> > >::_M_run() (std_thread.h:255)
+==3495==    by 0x4989EF8: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35)
+==3495==    by 0x487D94A: mythread_wrapper (hg_intercepts.c:410)
+==3495== 
+==3495==  Lock at 0x4EC0CB0 was first observed
+==3495==    at 0x487A0AA: mutex_lock_WRK (hg_intercepts.c:1003)
+==3495==    by 0x4015847: __gthread_mutex_lock (gthr-default.h:795)
+==3495==    by 0x4015847: std::mutex::lock() (std_mutex.h:115)
+==3495==    by 0x4015DF7: std::lock_guard<std::mutex>::lock_guard(std::mutex&) (std_mutex.h:252)
+==3495==    by 0x4012239: ledger::(anonymous namespace)::TransferEngine::apply(ledger::Transfer const&) (transfer_engine.cpp:63)
+==3495==    by 0x4011EDD: ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}::operator()() const (transfer_engine.cpp:41)
+==3495==    by 0x401579B: void std::__invoke_impl<void, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(std::__invoke_other, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:63)
+==3495==    by 0x401575E: std::__invoke_result<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>::type std::__invoke<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:98)
+==3495==    by 0x4015719: void std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) (std_thread.h:303)
+==3495==    by 0x40156ED: std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::operator()() (std_thread.h:310)
+==3495==    by 0x40156D1: std::thread::_State_impl<std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> > >::_M_run() (std_thread.h:255)
+==3495==    by 0x4989EF8: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35)
+==3495==    by 0x487D94A: mythread_wrapper (hg_intercepts.c:410)
+==3495==  Address 0x4ec0cb0 is 16 bytes inside a block of size 56 alloc'd
+==3495==    at 0x4871153: operator new(unsigned long) (vg_replace_malloc.c:488)
+==3495==    by 0x4012981: std::__detail::_MakeUniq<ledger::(anonymous namespace)::LiveAccount>::__single_object std::make_unique<ledger::(anonymous namespace)::LiveAccount>() (unique_ptr.h:1084)
+==3495==    by 0x4011D48: ledger::(anonymous namespace)::TransferEngine::TransferEngine(std::vector<ledger::Account, std::allocator<ledger::Account> > const&) (transfer_engine.cpp:27)
+==3495==    by 0x40123FE: ledger::cmd_transfer(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int) (transfer_engine.cpp:89)
+==3495==    by 0x4004CF6: main (main.cpp:60)
+==3495==  Block was alloc'd by thread #1
+==3495== 
+==3495==  Lock at 0x4EC0BD0 was first observed
+==3495==    at 0x487A0AA: mutex_lock_WRK (hg_intercepts.c:1003)
+==3495==    by 0x4015847: __gthread_mutex_lock (gthr-default.h:795)
+==3495==    by 0x4015847: std::mutex::lock() (std_mutex.h:115)
+==3495==    by 0x4015DF7: std::lock_guard<std::mutex>::lock_guard(std::mutex&) (std_mutex.h:252)
+==3495==    by 0x4012239: ledger::(anonymous namespace)::TransferEngine::apply(ledger::Transfer const&) (transfer_engine.cpp:63)
+==3495==    by 0x4011EDD: ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}::operator()() const (transfer_engine.cpp:41)
+==3495==    by 0x401579B: void std::__invoke_impl<void, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(std::__invoke_other, ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:63)
+==3495==    by 0x401575E: std::__invoke_result<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>::type std::__invoke<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}>(ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}&&) (invoke.h:98)
+==3495==    by 0x4015719: void std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) (std_thread.h:303)
+==3495==    by 0x40156ED: std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> >::operator()() (std_thread.h:310)
+==3495==    by 0x40156D1: std::thread::_State_impl<std::thread::_Invoker<std::tuple<ledger::(anonymous namespace)::TransferEngine::run(std::vector<ledger::Transfer, std::allocator<ledger::Transfer> > const&, int, int)::{lambda()#1}> > >::_M_run() (std_thread.h:255)
+==3495==    by 0x4989EF8: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35)
+==3495==    by 0x487D94A: mythread_wrapper (hg_intercepts.c:410)
+==3495==  Address 0x4ec0bd0 is 16 bytes inside a block of size 56 alloc'd
+==3495==    at 0x4871153: operator new(unsigned long) (vg_replace_malloc.c:488)
+==3495==    by 0x4012981: std::__detail::_MakeUniq<ledger::(anonymous namespace)::LiveAccount>::__single_object std::make_unique<ledger::(anonymous namespace)::LiveAccount>() (unique_ptr.h:1084)
+==3495==    by 0x4011D48: ledger::(anonymous namespace)::TransferEngine::TransferEngine(std::vector<ledger::Account, std::allocator<ledger::Account> > const&) (transfer_engine.cpp:27)
+==3495==    by 0x40123FE: ledger::cmd_transfer(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int) (transfer_engine.cpp:89)
+==3495==    by 0x4004CF6: main (main.cpp:60)
+==3495==  Block was alloc'd by thread #1
+==3495== 
+==3495== 
+Transfer run: 400 transfers x 1 round(s) on 4 worker threads
+  applied    400
+  rejected   0 (insufficient funds)
+  processed  400 of 400  [OK]
+  volume     $5,096,311.34
+  money      $16,065,913.99 before, $16,065,913.99 after  [OK]
+  elapsed    128.5 ms
+==3495== 
+==3495== Use --history-level=approx or =none to gain increased speed, at
+==3495== the cost of reduced accuracy of conflicting-access information
+==3495== For lists of detected and suppressed errors, rerun with: -s
+==3495== ERROR SUMMARY: 374 errors from 1 contexts (suppressed: 7 from 2)
+exit code: 99

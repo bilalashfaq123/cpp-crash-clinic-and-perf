@@ -1,0 +1,19 @@
+# compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ ./build/asan/after/ledger_after history data/accounts.csv data/transfers.csv
+ID     OWNER                        ENTRIES           NET FLOW  LARGEST MOVE
+1001   Harbor Street Bakery Ltd          59        -$93,269.20  consulting fee for project 6977
+1002   Juniper Logistics GmbH            71        -$79,246.64  consulting fee for project 7359
+1003   Ana Lucia Ferreira                65       -$189,739.39  supplier refund ref 2789
+1004   Northgate Dental Clinic           61        $120,522.54  consulting fee for project 3943
+1005   Tomasz Wieczorek                  72         $30,547.18  consulting fee for project 3943
+1006   Blue Kettle Coffee Co             71        $100,567.90  supplier refund ref 4487
+1007   Riverside Climbing Gym            64       -$164,997.84  supplier refund ref 4487
+1008   Mei Lin Okafor                    61         $95,707.68  consulting fee for project 6977
+1009   Oakfield Print Studio             79        $158,733.57  equipment lease payment 3183
+1010   Copperline Electrical             51          $2,168.26  supplier refund ref 7981
+1011   Samir Haddad                      71          $6,929.61  payroll batch 7183
+1012   Lakeshore Veterinary Group        75         $12,076.33  consulting fee for project 7359
+
+400 transfers, 800 history entries
+exit code: 0

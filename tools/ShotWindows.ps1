@@ -7,7 +7,7 @@ function Open-ShotWindow {
     param(
         [ValidateSet('Left', 'Right', 'Full')] [string]$Side,
         [string]$Title, [string]$WorkDir, [string]$Exe, [string]$Arguments = '',
-        [string]$Banner = '', [string]$CleanMessage = '', [switch]$Native
+        [string]$Banner = '', [string]$CleanMessage = '', [switch]$Native, [int]$FontHeight = 15
     )
     $pane = Join-Path $PSScriptRoot 'Show-ShotPane.ps1'
     $q = { param($s) '"' + ($s -replace '"', '\"') + '"' }
@@ -16,5 +16,6 @@ function Open-ShotWindow {
                  '-Arguments', (& $q $Arguments), '-Side', $Side, '-Banner', (& $q $Banner),
                  '-CleanMessage', (& $q $CleanMessage)) -join ' '
     if ($Native) { $argList += ' -Native' }
+    $argList += " -FontHeight $FontHeight"
     Start-Process powershell.exe -ArgumentList $argList -PassThru
 }
